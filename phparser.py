@@ -973,7 +973,7 @@ async def Hitokoto(mch: Match) -> SupportsStr:
         hitokoto = None
 
     if not hitokoto:
-        h_file = Path(f"./tianzi/lexicons/Hitokoto/{typ_id}.json")
+        h_file = Path(f"./lexicons/Hitokoto/{typ_id}.json")
         h_items = orjson.loads(await h_file.read_text(encoding="utf8"))
         hitokoto = random.choice(h_items)
 
