@@ -1,5 +1,5 @@
 if __package__:
-    from .nameutil import Names
+    from nameutil import Names
 else:
     from nameutil import Names
 

@@ -19,12 +19,12 @@ from regex import Match as _Match
 from regex import Pattern as _Pattern
 from regex import escape
 
-from . import lexloaders
-from .cacheutil import Cache
-from .fontutil import fonts
-from .numutil import Value, numfmt, numify, numsify, numsimp
-from .randutil import rngs, rsgs
-from .textutil import find_outmost_bracket
+import lexloaders
+from cacheutil import Cache
+from fontutil import fonts
+from numutil import Value, numfmt, numify, numsify, numsimp
+from randutil import rngs, rsgs
+from textutil import find_outmost_bracket
 
 # region init
 

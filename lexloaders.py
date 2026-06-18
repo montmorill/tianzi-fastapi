@@ -24,10 +24,10 @@ import marisa_trie
 from anyio import Path
 from cachetools import Cache, TTLCache
 
-# from .pyparser import pyparse
-# from .pyutil import wsyll2mltrie
-from .textutil import glued
-from .unitutil import byte2size, num2ch
+# from pyparser import pyparse
+# from pyutil import wsyll2mltrie
+from textutil import glued
+from unitutil import byte2size, num2ch
 
 logger = getLogger("lexloader")
 
@@ -330,7 +330,7 @@ def lexload(path: Path | str) -> LexLoader:
             # 注意: LexLoader中对于已创建的词库的引用是弱引用，因此不应当丢弃lexload的返回值
 
 
-default_load_directory = pathlib.Path("./tianzi/lexicons/Lexicon_compiled/")
+default_load_directory = pathlib.Path("./lexicons/Lexicon_compiled/")
 default_loaded_lexicons = []
 
 for file_path in default_load_directory.iterdir():
