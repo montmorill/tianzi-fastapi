@@ -331,49 +331,9 @@ def lexload(path: Path | str) -> LexLoader:
 
 
 default_load_directory = pathlib.Path("./lexicons/Lexicon_compiled/")
-default_loaded_lexicons = []
+default_loaded_lexicons: list[LexLoader] = []
 
 for file_path in default_load_directory.iterdir():
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
-    if file_path.is_file():
-        with contextlib.suppress(UnsupportedFileType):
-            loader = lexload(str(file_path))
-            default_loaded_lexicons.append(loader)
     if file_path.is_file():
         with contextlib.suppress(UnsupportedFileType):
             loader = lexload(str(file_path))
