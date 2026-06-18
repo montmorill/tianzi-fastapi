@@ -26,8 +26,8 @@ from cachetools import Cache, TTLCache
 
 # from pyparser import pyparse
 # from pyutil import wsyll2mltrie
-from textutil import glued
-from unitutil import byte2size, num2ch
+from utils.text import glued
+from utils.unit import byte2size, num2ch
 
 logger = getLogger("lexloader")
 

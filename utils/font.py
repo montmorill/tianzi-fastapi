@@ -1,7 +1,4 @@
-if __package__:
-    from nameutil import Names
-else:
-    from nameutil import Names
+from .name import Names
 
 SUPERSCRIPTS = str.maketrans(
     "231ohɦjrɹɻʁwy ɣlsxʕნAÆBDEƎGHIJKLMNOȢPRTUWaɐɑᴂbdeəɛɜgkmŋoɔᴖᴗptuᴝɯvᴥβγδφχɒcɕðɜɟɥɨɩɪᵻʝɭᶅʟɱɰɲɳɴɵɸʂʃƫʉʊᴜʋʌʐʑʒθ0i456789+−=()nъьꝯĦœꜧꬷɫꭒ一二三四上中下甲乙丙丁天地人",

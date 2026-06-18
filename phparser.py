@@ -1,5 +1,4 @@
 import numbers
-import secrets
 import time
 from collections import deque
 from collections.abc import Callable, Coroutine, Iterator
@@ -20,11 +19,11 @@ from regex import Pattern as _Pattern
 from regex import escape
 
 import lexloaders
-from cacheutil import Cache
-from fontutil import fonts
-from numutil import Value, numfmt, numify, numsify, numsimp
-from randutil import rngs, rsgs
-from textutil import find_outmost_bracket
+from utils.cache import Cache
+from utils.font import fonts
+from utils.num import Value, numfmt, numify, numsify, numsimp
+from utils.rand import rngs, rsgs
+from utils.text import find_outmost_bracket
 
 # region init
 
