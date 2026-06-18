@@ -19,22 +19,22 @@ CRASHACTER = regex.compile(
 )
 
 
-async def tianzi(raw: str, initial_var: dict | None = None) -> str:
+async def tianzi(raw: str, initial_var: dict | None = None) -> TranslateResponse:
+    resp = TranslateResponse(translated="", callstack=[])
     try:
         phparser.reset(initial_var)
-        translated: str = str(await phparser.translate(raw, final=True))
+        resp.translated = str(await phparser.translate(raw, final=True))
     except phparser.BreakOut as bo:
-        translated = bo.args[0]
-    except TimeoutError:
-        translated = "正则超时。您的输入可能太长或太复杂。"
+        resp.translated = bo.args[0]
     except Exception as e:
-        translated = f"意外的错误：{repr(e)}，栈如下：\n{traceback.format_exc()}\n请联系找北。"
-    ret_msg = regex.sub(
-        CRASHACTER, lambda char: f"U+{hex(ord(char.group(0)))[2:].upper()}", translated.removeprefix("\n").removeprefix(" "))
-    logger.info(f"CALL STACK: {"".join(phparser.CALL_STACK)}")
-
-    return ret_msg
-
+        resp.translated = "正则超时。您的输入可能太长或太复杂。" if isinstance(e, TimeoutError)\
+        else f"意外的错误：{repr(e)}，栈如下：\n{traceback.format_exc()}\n请联系找北。"
+        resp.exception = traceback.format_exception(e)
+    resp.translated = regex.sub(
+        CRASHACTER, lambda char: f"U+{hex(ord(char.group(0)))[2:].upper()}",
+        resp.translated.removeprefix("\n").removeprefix(" "))
+    resp.callstack = phparser.CALL_STACK
+    return resp
 
 app = fastapi.FastAPI()
 
@@ -55,24 +55,17 @@ class TranslateRequest(BaseModel):
 class TranslateResponse(BaseModel):
     translated: str
     callstack: list[str]
+    exception: list[str] | None = None
 
 
 @app.get("/translate/{text}", response_model=TranslateResponse)
 async def translate_get(text: str, request: Request):
-    translated = await tianzi(text, dict(request.query_params))
-    return TranslateResponse(
-        translated=translated,
-        callstack=phparser.CALL_STACK
-    )
+    return await tianzi(text, dict(request.query_params))
 
 
 @app.post("/translate", response_model=TranslateResponse)
 async def translate_post(req: TranslateRequest):
-    translated = await tianzi(req.text, req.variables)
-    return TranslateResponse(
-        translated=translated,
-        callstack=phparser.CALL_STACK
-    )
+    return await tianzi(req.text, req.variables)
 
 
 @app.get("/list")
