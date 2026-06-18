@@ -39,7 +39,10 @@ def numify(
         if (lvl is None) or (lvl == 4) or (lvl == "c"):
             with contextlib.suppress(ValueError):
                 return "d", "c", int(text), 4  # 因为cn2an会把原本就是阿拉伯数字的整数转成浮点数，因此此处通过int将这种情况短路掉
-            return "d", "c", cn2an.cn2an(text, "smart"), 4
+            value = cn2an.cn2an(text, "smart")
+            if isinstance(value, str):
+                raise ValueError
+            return "d", "c", value, 4
     with contextlib.suppress(ValueError):
         if (lvl is None) or (lvl == 5) or (lvl == "r"):
             return "f", "n", rn2an.rn2an(text), 5
