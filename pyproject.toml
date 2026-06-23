@@ -1,5 +1,5 @@
 [project]
-name = "HongZi"
+name = "tianzi"
 version = "0.1.0"
 description = "HongBot Tianzi FastAPI service."
 readme = "README.md"

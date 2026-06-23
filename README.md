@@ -1,3 +1,3 @@
-# HongZi
+# tianzi
 
-Forked from WFLing-seaer/HongBot, served as a FastAPI service.
+HongBot Tianzi FastAPI service.

@@ -133,47 +133,6 @@ wheels = [
 ]
 
 [[package]]
-name = "hongzi"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "asyncache" },
-    { name = "bson-modern" },
-    { name = "cachetools" },
-    { name = "cn2an" },
-    { name = "fastapi" },
-    { name = "fuzzywuzzy" },
-    { name = "marisa-trie" },
-    { name = "numpy" },
-    { name = "orjson" },
-    { name = "python-levenshtein" },
-    { name = "regex" },
-    { name = "rn2an" },
-    { name = "scipy" },
-    { name = "simpleeval" },
-    { name = "uvicorn" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "asyncache", specifier = ">=0.3.1" },
-    { name = "bson-modern", specifier = ">=1.1.0" },
-    { name = "cachetools", specifier = ">=5.5.2" },
-    { name = "cn2an", specifier = ">=0.5.24" },
-    { name = "fastapi", specifier = ">=0.136.1" },
-    { name = "fuzzywuzzy", specifier = ">=0.18.0" },
-    { name = "marisa-trie", specifier = ">=1.4.1" },
-    { name = "numpy", specifier = ">=2.4.4" },
-    { name = "orjson", specifier = ">=3.11.9" },
-    { name = "python-levenshtein", specifier = ">=0.27.3" },
-    { name = "regex", specifier = ">=2026.5.9" },
-    { name = "rn2an", specifier = ">=1.0.0" },
-    { name = "scipy", specifier = ">=1.17.1" },
-    { name = "simpleeval", specifier = ">=1.0.7" },
-    { name = "uvicorn", specifier = ">=0.46.0" },
-]
-
-[[package]]
 name = "idna"
 version = "3.14"
 source = { registry = "https://pypi.org/simple" }
@@ -520,6 +479,47 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/81/69/17425771797c36cded50b7fe44e850315d039f28b15901ab44839e70b593/starlette-1.0.0.tar.gz", hash = "sha256:6a4beaf1f81bb472fd19ea9b918b50dc3a77a6f2e190a12954b25e6ed5eea149", size = 2655289, upload-time = "2026-03-22T18:29:46.779Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/0b/c9/584bc9651441b4ba60cc4d557d8a547b5aff901af35bda3a4ee30c819b82/starlette-1.0.0-py3-none-any.whl", hash = "sha256:d3ec55e0bb321692d275455ddfd3df75fff145d009685eb40dc91fc66b03d38b", size = 72651, upload-time = "2026-03-22T18:29:45.111Z" },
+]
+
+[[package]]
+name = "tianzi"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "asyncache" },
+    { name = "bson-modern" },
+    { name = "cachetools" },
+    { name = "cn2an" },
+    { name = "fastapi" },
+    { name = "fuzzywuzzy" },
+    { name = "marisa-trie" },
+    { name = "numpy" },
+    { name = "orjson" },
+    { name = "python-levenshtein" },
+    { name = "regex" },
+    { name = "rn2an" },
+    { name = "scipy" },
+    { name = "simpleeval" },
+    { name = "uvicorn" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "asyncache", specifier = ">=0.3.1" },
+    { name = "bson-modern", specifier = ">=1.1.0" },
+    { name = "cachetools", specifier = ">=5.5.2" },
+    { name = "cn2an", specifier = ">=0.5.24" },
+    { name = "fastapi", specifier = ">=0.136.1" },
+    { name = "fuzzywuzzy", specifier = ">=0.18.0" },
+    { name = "marisa-trie", specifier = ">=1.4.1" },
+    { name = "numpy", specifier = ">=2.4.4" },
+    { name = "orjson", specifier = ">=3.11.9" },
+    { name = "python-levenshtein", specifier = ">=0.27.3" },
+    { name = "regex", specifier = ">=2026.5.9" },
+    { name = "rn2an", specifier = ">=1.0.0" },
+    { name = "scipy", specifier = ">=1.17.1" },
+    { name = "simpleeval", specifier = ">=1.0.7" },
+    { name = "uvicorn", specifier = ">=0.46.0" },
 ]
 
 [[package]]
