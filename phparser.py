@@ -878,7 +878,7 @@ async def ImmediateNumbers(self: Tianzi, mch: Match) -> SupportsStr:
     logger.info(f"ImmediateNumbers ← {mch.groupdict()}")
 
     _fmt = await self.stegroup(mch, "fmt")
-    fmt: NSLVL | None = {
+    fmt = cast(NSLVL | None, {
         "c": NSLVL.C,
         "cn": NSLVL.C,
         "CN": NSLVL.C,
@@ -898,7 +898,7 @@ async def ImmediateNumbers(self: Tianzi, mch: Match) -> SupportsStr:
         "f": NSLVL.N,
         None: None,
         "": None,
-    }[_fmt]
+    })
 
     val = await self.tegroup(mch, "val")
 
