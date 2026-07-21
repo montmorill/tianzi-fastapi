@@ -5,6 +5,7 @@ description = "HongBot Tianzi FastAPI service."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "aiohttp>=3.14.1",
     "asyncache>=0.3.1",
     "bson-modern>=1.1.0",
     "cachetools>=5.5.2",

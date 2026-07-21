@@ -1,49 +1,53 @@
 import logging
 import traceback
-from typing import Sequence
+from collections.abc import Mapping
 
-from fuzzywuzzy import process
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
-import fastapi
-from fastapi import HTTPException, Request
 import regex
+from fuzzywuzzy import process
 
-import phparser
 from lexloaders import LexLoader
-
+from phparser import BreakOut, SupportsStr, Tianzi, translators
 
 logger = logging.getLogger("tianzi")
+
 
 CRASHACTER = regex.compile(
     "[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f-\x9f\u1fff\u200b-\u200f\u2028-\u202e\u2060-\u206f\uf900-\ufaff\U000107c0-\U000107ff\U000108b0-\U000108df]"
 )
 
+tz = Tianzi()
 
-async def tianzi(raw: str, initial_var: dict | None = None) -> TranslateResponse:
-    resp = TranslateResponse(translated="", callstack=[])
+
+async def tianzi_core(raw: str, initial_vars: Mapping[str, SupportsStr] | None = None) -> str:
     try:
-        phparser.reset(initial_var)
-        resp.translated = str(await phparser.translate(raw, final=True))
-    except phparser.BreakOut as bo:
-        resp.translated = bo.args[0]
+        global tz
+        tz = Tianzi(initial_vars=initial_vars)
+        translated: str = str(await tz.translate(raw, final=True))
+    except BreakOut as bo:
+        translated = bo.args[0]
+    except TimeoutError:
+        translated = "正则超时。您的输入可能太长或太复杂。"
     except Exception as e:
-        resp.translated = "正则超时。您的输入可能太长或太复杂。" if isinstance(e, TimeoutError)\
-        else f"意外的错误：{repr(e)}，栈如下：\n{traceback.format_exc()}\n请联系找北。"
-        resp.exception = traceback.format_exception(e)
-    resp.translated = regex.sub(
-        CRASHACTER, lambda char: f"U+{hex(ord(char.group(0)))[2:].upper()}",
-        resp.translated.removeprefix("\n").removeprefix(" "))
-    resp.callstack = phparser.CALL_STACK
-    return resp
+        translated = f"意外的错误：{repr(e)}，栈如下：\n{traceback.format_exc()}\n请联系找北。"
+    # if tz.current_stat.censor:
+    #     translated = censor(translated)
+    ret_msg = regex.sub(
+        CRASHACTER, lambda char: f"U+{hex(ord(char.group(0)))[2:].upper()}", translated.removeprefix("\n").removeprefix(" "))
+    logger.info(f"CALL STACK: {"".join(tz.call_stack)}")
 
-app = fastapi.FastAPI()
+    return ret_msg
+
+
+app = FastAPI()
 
 
 @app.get("/")
 def translator_help():
     return {
         translator.__name__: translator.__doc__ or ""
-        for (_, translator) in phparser.translators
+        for (_, translator) in translators
     }
 
 
@@ -58,14 +62,14 @@ class TranslateResponse(BaseModel):
     exception: list[str] | None = None
 
 
-@app.get("/translate/{text}", response_model=TranslateResponse)
+@app.get("/translate/{text}", response_model=str)
 async def translate_get(text: str, request: Request):
-    return await tianzi(text, dict(request.query_params))
+    return await tianzi_core(text, dict(request.query_params))
 
 
-@app.post("/translate", response_model=TranslateResponse)
+@app.post("/translate", response_model=str)
 async def translate_post(req: TranslateRequest):
-    return await tianzi(req.text, req.variables)
+    return await tianzi_core(req.text, req.variables)
 
 
 @app.get("/list")
@@ -74,7 +78,7 @@ def all_lex_names():
 
 
 @app.get("/list/{name}")
-async def lex_values(name: str, prefix: str = "") -> Sequence[str]:
+async def lex_values(name: str, prefix: str = "") -> list[str]:
     if lex := LexLoader.loaded.get(name):
         data = await lex.data()
         if isinstance(data, str):

@@ -3,7 +3,7 @@ from collections.abc import Callable
 import numpy as np
 from scipy import stats
 
-from .name import Names
+from utils.nameutil import Names
 
 rsgs: Names[Callable[[int], np.ndarray]] = Names()
 rngs: Names[Callable[[], float]] = Names()
