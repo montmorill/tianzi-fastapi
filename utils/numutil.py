@@ -2,7 +2,7 @@ import contextlib
 from cmath import isinf, isnan
 from collections.abc import Iterable
 from enum import IntEnum, StrEnum
-from typing import Literal
+from typing import Literal, cast
 from unicodedata import normalize
 
 import cn2an
@@ -63,7 +63,11 @@ def numify(text: str, suppress_overflow: bool = False, lvl: NILVL | NSLVL | None
         if (lvl is None) or (lvl == NILVL.C) or (lvl == NSLVL.C):
             with contextlib.suppress(ValueError):
                 return "d", "c", int(text), NILVL.C  # 因为cn2an会把原本就是阿拉伯数字的整数转成浮点数，因此此处通过int将这种情况短路掉
-            return "d", "c", cn2an.cn2an(text, "smart"), NILVL.C
+            an = cast(int | float, cn2an.cn2an(text, "smart"))
+            if isinstance(an, int):
+                return "d", "c", an , NILVL.C
+            if isinstance(an, float):
+                return "f", "c", an , NILVL.C
     with contextlib.suppress(ValueError):
         if (lvl is None) or (lvl == NILVL.R) or (lvl == NSLVL.R):
             return "f", "r", rn2an.rn2an(text), NILVL.R
