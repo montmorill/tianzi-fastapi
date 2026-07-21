@@ -30,5 +30,5 @@ class Cache[T]:
         elif field in self.caches:
             self.caches[field].clear()
 
-    def __eq__(self, other: Cache):
-        return self.name == other.name and self.caches == other.caches
+    def __eq__(self, other: object):
+        return isinstance(other, Cache) and self.name == other.name and self.caches == other.caches
